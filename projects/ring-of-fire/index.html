@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ring of Fire in Motion — James Allen M. Josue</title>
+<meta name="description" content="QGIS animation: 92,258 magnitude 5+ earthquakes since 1970, replayed month by month on a Pacific-centred map, sized by magnitude and coloured by depth.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Ring of Fire in Motion">
+<meta property="og:description" content="92,258 M5+ earthquakes since 1970, replayed month by month: watch the Pacific Ring of Fire draw itself.">
+<meta property="og:url" content="https://jamesallenjosue-gis.netlify.app/projects/ring-of-fire/">
+<meta property="og:image" content="https://jamesallenjosue-gis.netlify.app/projects/ring-of-fire/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%232f6fb5' stroke-width='3'/><circle cx='16' cy='16' r='7' fill='none' stroke='%238c6239' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../">James Allen M. Josue</a>
+    <nav><a href="../../#projects">← All projects</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" style="padding-top:48px">
+    <p class="kicker">Animation · Earthquake data · December 2026</p>
+    <h1>The Ring of Fire in Motion</h1>
+    <p class="question">Where along the Pacific Ring of Fire do large earthquakes happen, how deep are they, and how do they unfold over five decades?</p>
+    <ul class="meta">
+      <li><b>Tools</b> QGIS 3 (Temporal Controller, Processing)</li>
+      <li><b>Data</b> USGS Earthquake Catalog, Natural Earth</li>
+      <li><b>Output</b> MP4 animation, 1540 × 968, 24 fps</li>
+    </ul>
+  </div>
+
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <figure>
+        <video src="ring-of-fire.mp4" poster="poster.jpg" width="1540" height="968" controls autoplay muted loop playsinline preload="metadata" aria-label="Animated world map, centred on the Pacific: magnitude 5+ earthquakes from January 1970 to December 2026 flash in month by month, sized by magnitude and coloured by depth, leaving a white trace that outlines the plate boundaries"></video>
+        <figcaption>684 monthly frames, January 1970 to December 2026, in 28.5 seconds. Each dot is sized by magnitude, coloured by depth, and fades over one year.</figcaption>
+      </figure>
+      <div class="actions">
+        <a class="btn" href="ring-of-fire.mp4" download>Download MP4 (3.6 MB)</a>
+        <a class="btn alt" href="poster.jpg">Final frame (December 2026)</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>92,258</b><span>M5+ earthquakes worldwide since 1970</span></div>
+        <div class="stat"><b>~1,600</b><span>M5+ earthquakes a year on average</span></div>
+        <div class="stat"><b>80%</b><span>are shallow, 70 km deep or less</span></div>
+        <div class="stat earth"><b>M9.1</b><span>largest in the record: Sumatra 2004 and Tōhoku 2011</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap narrow">
+    <section>
+      <h2>Summary</h2>
+      <p>This animation replays all 92,258 magnitude 5+ earthquakes recorded worldwide since 1970, month by month, on a Pacific-centred world map. The Ring of Fire draws itself as the decades pass.</p>
+      <p>Each earthquake flashes in when it happens, sized by magnitude and coloured by depth, then fades over one year. A faint white trace stays behind, so the plate boundaries build up frame by frame. A large date and a running count sit on screen.</p>
+    </section>
+
+    <section>
+      <h2>Data</h2>
+      <p>All inputs are free and public; the earthquake catalogue needs no account or API key. No CBMS or other restricted data was used.</p>
+      <div class="scroll"><table>
+        <tr><th>Dataset</th><th>Source</th><th>Used for</th></tr>
+        <tr><td>Earthquakes, M5+, 1970 to December 2026</td><td>USGS Earthquake Catalog (FDSN event service), CSV</td><td>Location, time, magnitude and depth of every event</td></tr>
+        <tr><td>Countries, 1:50m</td><td>Natural Earth Admin 0 – Countries (public domain)</td><td>Base map</td></tr>
+      </table></div>
+      <p>The catalogue returns at most 20,000 events per request, so the download was split into six requests, one per decade.</p>
+    </section>
+
+    <section>
+      <h2>Method</h2>
+      <p>Everything was built in QGIS 3 with built-in tools; the only step outside QGIS is joining the exported frames into a video.</p>
+      <ol>
+        <li><strong>Download.</strong> Six CSV requests to the USGS catalogue (M5+, one decade each), merged into one layer of 92,758 events.</li>
+        <li><strong>Clean.</strong> Kept only events of type “earthquake” (92,258), dropping explosions and other non-earthquake events, and converted the text timestamp to a true date-time field.</li>
+        <li><strong>Pacific-centred projection.</strong> Created a custom Robinson projection centred on 160°W (<code>+proj=robin +lon_0=-160</code>), so the Pacific sits in the middle instead of being split at the map edges.</li>
+        <li><strong>Fix the map edge.</strong> The new edge runs along 20°E, opposite the centre. Countries crossing it were drawn as stripes, so a 0.1°-wide strip was cut out of every country along that line with a Geometry by expression <code>difference()</code>.</li>
+        <li><strong>Style.</strong> Dark navy ocean and slate land. Dots coloured by depth class (table below), sized by magnitude with <code>0.6 × 1.8^(mag − 5)</code> mm (M5 = 0.6 mm, M9 = 6.3 mm), largest drawn on top, with additive blending so dense clusters glow.</li>
+        <li><strong>Animate.</strong> Made the layer time-aware with a one-year event duration and faded each dot from 100% to 0% opacity over that year with an expression on <code>@map_end_time</code>. A second copy accumulates over time as a faint white trace. Monthly steps from January 1970 to December 2026.</li>
+        <li><strong>On-screen text.</strong> Map decorations show the month and year and a running count of earthquakes, both updating every frame; earthquakes of M8.5+ are labelled while they are visible.</li>
+        <li><strong>Export.</strong> Temporal Controller → Export Animation, one PNG per month, joined into an MP4 at 24 frames per second.</li>
+      </ol>
+      <div class="scroll"><table>
+        <tr><th>Depth class</th><th>Depth (km)</th><th>Colour</th></tr>
+        <tr><td>Shallow</td><td>−10 to 70</td><td>Red-orange</td></tr>
+        <tr><td>Intermediate</td><td>70 to 300</td><td>Amber</td></tr>
+        <tr><td>Deep</td><td>300 to 800</td><td>Cyan</td></tr>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>Findings</h2>
+      <p>About 1,600 M5+ earthquakes happen worldwide each year, and four in five of them are shallow.</p>
+      <div class="scroll"><table>
+        <tr><th>Depth class</th><th>Earthquakes</th><th>Share</th></tr>
+        <tr><td>Shallow (≤70 km)</td><td class="n">73,487</td><td class="n">80%</td></tr>
+        <tr><td>Intermediate (70–300 km)</td><td class="n">14,442</td><td class="n">16%</td></tr>
+        <tr><td>Deep (&gt;300 km)</td><td class="n">4,329</td><td class="n">5%</td></tr>
+        <tr class="top"><td>Total</td><td class="n">92,258</td><td class="n">100%</td></tr>
+      </table></div>
+      <ul>
+        <li><strong>The Ring of Fire draws itself.</strong> Within the first few years, the faint trace already outlines the Pacific: Japan, the Philippines, Indonesia, Tonga–Fiji, the Aleutians, Central America and the Andes.</li>
+        <li><strong>Depth reveals sinking plates.</strong> Shallow earthquakes line every plate edge, but intermediate and deep ones appear only where one plate dives beneath another. Under Japan, Tonga–Fiji and South America the colour shifts from red to amber to cyan moving away from the trench, tracing the sinking plate as it goes deeper.</li>
+        <li><strong>Giant earthquakes dominate single frames.</strong> The largest events, such as Sumatra (December 2004), Chile (February 2010) and Japan (March 2011), appear as one big burst followed by a dense cloud of aftershocks that fades over the following year.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Limitations</h2>
+      <p>The catalogue is reliable for patterns, but individual values carry some uncertainty.</p>
+      <ul>
+        <li><strong>Mixed magnitude types.</strong> The catalogue combines several magnitude scales (for example body-wave and moment magnitudes), especially for older events, so sizes are comparable only roughly across decades.</li>
+        <li><strong>Fixed depths.</strong> When depth cannot be measured well, it is often set to a standard value such as 10 km, which creates artificial clusters among shallow events.</li>
+        <li><strong>Aftershocks are not separated.</strong> Large earthquakes are followed by many aftershocks, which inflate counts for the months after a big event.</li>
+        <li><strong>Not only the Pacific.</strong> The data covers the whole world, so belts outside the Ring of Fire (the Himalaya, the Middle East, the mid-ocean ridges) also appear; the map frame is centred on the Pacific rather than cropped to it.</li>
+        <li><strong>Map edge.</strong> A 0.1° strip of land along 20°E is removed to stop countries wrapping across the map; it is invisible at this scale.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills demonstrated</h2>
+      <p>Built in QGIS 3; the video was assembled from the exported frames.</p>
+      <ul>
+        <li><strong>Data acquisition:</strong> bulk download from a public web service, working around a request limit by splitting the query by decade.</li>
+        <li><strong>Data preparation:</strong> merging, filtering by attribute, converting text timestamps to date-time fields.</li>
+        <li><strong>Projections:</strong> a custom Pacific-centred Robinson projection, and fixing the antimeridian stripes it causes with a geometry expression.</li>
+        <li><strong>Cartography:</strong> graduated colour by depth, data-defined size by magnitude, feature rendering order, additive blending on a dark base map.</li>
+        <li><strong>Animation:</strong> Temporal Controller, time-aware layers, an expression-driven fade, an accumulating trace layer, live date and count overlays, frame export and video encoding.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <ul>
+        <li>USGS Earthquake Catalog API (FDSN event web service), U.S. Geological Survey, Earthquake Hazards Program.</li>
+        <li>Natural Earth, Admin 0 – Countries, 1:50m (public domain), naturalearthdata.com.</li>
+      </ul>
+      <p><a href="../../#projects">← Back to all projects</a></p>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">© 2026 James Allen M. Josue · Maps made with QGIS</div></footer>
+
+</body>
+</html>
