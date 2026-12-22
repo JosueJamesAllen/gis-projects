@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typhoon Tracks Across the Philippines — James Allen M. Josue</title>
+<meta name="description" content="QGIS project: 957 tropical cyclone tracks across the Philippine Area of Responsibility since 1980, classified by PAGASA category, with a Marinduque inset and an automated PyQGIS A3 layout.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%232f6fb5' stroke-width='3'/><circle cx='16' cy='16' r='7' fill='none' stroke='%238c6239' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../">James Allen M. Josue</a>
+    <nav><a href="../../#projects">← All projects</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" style="padding-top:48px">
+    <p class="kicker">Vector analysis · Climate data · December 2026</p>
+    <h1>Typhoon Tracks Across the Philippines</h1>
+    <p class="question">Where do storms cross the Philippines, and how often and how strongly do they reach one province?</p>
+    <ul class="meta">
+      <li><b>Tools</b> QGIS 3 (Processing, PyQGIS)</li>
+      <li><b>Data</b> NOAA IBTrACS v04r01, PSA boundaries, PAGASA</li>
+      <li><b>Output</b> A3 map, PNG (300 dpi) and PDF</li>
+    </ul>
+  </div>
+
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <figure>
+        <a href="map.jpg"><img src="map.jpg" srcset="thumb.jpg 992w, map.jpg 2480w" sizes="(min-width: 1170px) 1072px, 100vw" width="2480" height="1754" alt="A3 map: tropical cyclone tracks since 1980 across the Philippine Area of Responsibility, coloured by strength, with Typhoon Yolanda highlighted; a Marinduque inset, storm statistics and a storms-by-month chart on the right"></a>
+        <figcaption>Final A3 layout. Click the map to open it at full size.</figcaption>
+      </figure>
+      <div class="actions">
+        <a class="btn" href="typhoon-tracks-A3.pdf">Download PDF (A3, 7 MB)</a>
+        <a class="btn alt" href="build_typhoon_layout.py">PyQGIS layout script</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>957</b><span>tropical cyclones entered the PAR since 1980</span></div>
+        <div class="stat"><b>92</b><span>passed within 100 km of Marinduque, about 2 a year</span></div>
+        <div class="stat"><b>1 in 4</b><span>of those were at typhoon strength or stronger in the zone</span></div>
+        <div class="stat earth"><b>October</b><span>peak month for storms near Marinduque (18)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap narrow">
+    <section>
+      <h2>Summary</h2>
+      <p>Since 1980, 957 tropical cyclones have entered the Philippine Area of Responsibility (PAR), and 92 of them passed within 100 km of Marinduque. This project maps every one of those tracks on a single A3 sheet, coloured by PAGASA strength category, with Typhoon Yolanda (Haiyan, 2013) highlighted as a landmark storm.</p>
+      <p>The main map answers where storms cross the country. A Marinduque inset, a stats panel and a storms-by-month chart answer how often, and how strongly, they reach one province.</p>
+    </section>
+
+    <section>
+      <h2>Data</h2>
+      <p>All inputs are public.</p>
+      <div class="scroll"><table>
+        <tr><th>Dataset</th><th>Source</th><th>Used for</th></tr>
+        <tr><td>Tropical cyclone tracks</td><td>IBTrACS v04r01, West Pacific lines shapefile, NOAA NCEI</td><td>Storm paths, dates and 10-minute sustained winds (WMO_WIND, reported by the Japan Meteorological Agency)</td></tr>
+        <tr><td>Administrative boundaries</td><td>Philippine boundary layers, levels 1–3 (PSA)</td><td>Land base, Marinduque outline, town labels in the inset</td></tr>
+        <tr><td>PAR polygon</td><td>Built from PAGASA's six corner coordinates: 5°N 115°E, 15°N 115°E, 21°N 120°E, 25°N 120°E, 25°N 135°E, 5°N 135°E</td><td>Selecting storms and framing the map</td></tr>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>Method</h2>
+      <ol>
+        <li>Filtered IBTrACS to seasons from 1980 onward and to main and PROVISIONAL tracks. This drops spur tracks and the duplicate US provisional tracks, which would draw storms twice.</li>
+        <li>Built the PAR polygon from its six corners (Points to path, then Lines to polygons).</li>
+        <li>Kept the full track of every storm that touched the PAR. Extract by location found the storms; an aggregate expression on storm ID (SID) pulled back their complete paths. Tracks were clipped to 105–145°E, 0–35°N and reprojected to WGS 84 / UTM zone 51N (EPSG:32651).</li>
+        <li>Classified every 3-hour track segment into PAGASA's five categories, converting PAGASA's km/h thresholds to the knots IBTrACS uses (table below).</li>
+        <li>Buffered Marinduque by 100 km, selected the track segments inside the buffer, and counted distinct storms.</li>
+        <li>Built the A3 layout with a PyQGIS script (<a href="build_typhoon_layout.py">build_typhoon_layout.py</a>): main map with graticule, Marinduque inset with a location box, stats panel, storms-by-month chart, legend, north arrow and scale bar. Map themes keep each map frame's layers separate.</li>
+      </ol>
+      <div class="scroll"><table>
+        <tr><th>Category</th><th>PAGASA threshold (km/h)</th><th>Threshold used (knots)</th></tr>
+        <tr><td>Tropical depression</td><td>below 62</td><td>below 34, or no wind recorded</td></tr>
+        <tr><td>Tropical storm</td><td>62–88</td><td>34–47</td></tr>
+        <tr><td>Severe tropical storm</td><td>89–117</td><td>48–63</td></tr>
+        <tr><td>Typhoon</td><td>118–184</td><td>64–99</td></tr>
+        <tr><td>Super typhoon</td><td>185 and above</td><td>100 and above</td></tr>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>Findings</h2>
+      <p>About 20 storms enter the PAR each year, and roughly two of them come within 100 km of Marinduque.</p>
+      <ul>
+        <li><strong>National pattern.</strong> Most tracks run east to west from the Pacific, many curving north toward Taiwan and southern China. The densest band of typhoon-strength segments crosses northern Luzon and the sea east of it. Mindanao is rarely crossed by strong storms.</li>
+        <li><strong>Marinduque, 1980 onward.</strong> 92 storms passed within 100 km of the island, about 2 a year. 21 of them (about 1 in 4) were at typhoon strength or stronger while inside the zone.</li>
+        <li><strong>Strongest to enter the zone:</strong> Super Typhoon Rolly (Goni), November 2020.</li>
+        <li><strong>Peak season.</strong> October has the most storms entering the zone (18), followed by November (15) and July (13). No storm entered in February across the whole record.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Limitations</h2>
+      <p>The counts are reliable, but strength near Marinduque is approximate in a few cases.</p>
+      <ul>
+        <li><strong>Strength is taken at the start of each segment.</strong> Each 3-hour segment carries the wind speed of its first point. Rolly's qualifying segment began over Bicol at super-typhoon strength; by its closest approach to Marinduque it had weakened.</li>
+        <li><strong>Recent storms are provisional.</strong> The latest season's tracks are not yet finalised, and some lack a JMA wind value, so they fall into the tropical depression class.</li>
+        <li><strong>A track is the storm's centre line only.</strong> A storm passing 150 km away can still bring damaging wind and rain, so "within 100 km" measures closeness, not impact.</li>
+        <li><strong>Months use UTC.</strong> A storm entering the zone near midnight on the last day of a month can be counted in the neighbouring month.</li>
+        <li><strong>The PAR does not follow the national border.</strong> Its southern edge at 5°N leaves the southernmost Tawi-Tawi islets (about 4.6–4.8°N) outside it.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills demonstrated</h2>
+      <p>Built in QGIS 3 with built-in Processing tools and PyQGIS; no paid software or plugins were required.</p>
+      <ul>
+        <li><strong>Data handling:</strong> large-dataset filtering by expression, spatial selection, aggregate expressions across layers, dissolve, buffering, clipping and reprojection.</li>
+        <li><strong>Quality checks:</strong> verifying each step with summary expressions (minimum season, distinct storm counts), which caught and fixed a filter that had kept pre-1980 storms and a selection that had kept the wrong set of storms.</li>
+        <li><strong>Cartography:</strong> categorised symbology with symbol levels and blending modes, a halo-style highlight track, graticule, inset map with a location box, and map themes to keep two map frames independent.</li>
+        <li><strong>Automation:</strong> a PyQGIS script that computes the panel statistics, draws the monthly chart, builds the A3 layout and exports PNG and PDF.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <ul>
+        <li>International Best Track Archive for Climate Stewardship (IBTrACS), Version 4. NOAA National Centers for Environmental Information.</li>
+        <li>IBTrACS v04r01 column documentation, NOAA NCEI.</li>
+        <li>PAR coordinates and tropical cyclone categories: PAGASA.</li>
+        <li>Philippine administrative boundaries: Philippine Statistics Authority (PSA).</li>
+      </ul>
+      <p><a href="../../#projects">← Back to all projects</a></p>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">© 2026 James Allen M. Josue · Maps made with QGIS</div></footer>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>James Allen M. Josue — GIS &amp; Cartography Portfolio</title>
+<meta name="description" content="QGIS mapping projects by James Allen M. Josue: terrain and watershed analysis, typhoon track mapping, PyQGIS layout automation.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%232f6fb5' stroke-width='3'/><circle cx='16' cy='16' r='7' fill='none' stroke='%238c6239' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./">James Allen M. Josue</a>
+    <nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="kicker">GIS &amp; Cartography Portfolio</p>
+    <h1>Maps that answer one clear question.</h1>
+    <p class="lead narrow">I turn open data (elevation models, storm tracks, administrative boundaries) into print-ready maps with QGIS, GRASS GIS and PyQGIS. Each project below starts with a question, documents the method step by step, and states its limitations.</p>
+    <div class="actions">
+      <a class="btn" href="#projects">View projects</a>
+      <a class="btn alt" href="#contact">Get in touch</a>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="grid">
+        <!-- To add a project: copy one <a class="card"> block and point it at the new folder. Newest first. -->
+        <a class="card" href="projects/terrain-watersheds/">
+          <img src="projects/terrain-watersheds/thumb.jpg" alt="A3 map of Marinduque showing shaded relief, rivers and watershed boundaries" width="992" height="701" loading="lazy">
+          <div class="body">
+            <h3>Where the Water Goes</h3>
+            <p>How does rain drain off Marinduque, and which rivers carry it to the sea? Rivers and watersheds derived from a 30 m elevation model.</p>
+            <ul class="tags"><li>Hydrology</li><li>GRASS GIS</li><li>Terrain</li><li>PyQGIS</li></ul>
+            <span class="more">Read case study →</span>
+          </div>
+        </a>
+        <a class="card" href="projects/typhoon-tracks/">
+          <img src="projects/typhoon-tracks/thumb.jpg" alt="A3 map of tropical cyclone tracks across the Philippines, coloured by strength" width="992" height="701" loading="lazy">
+          <div class="body">
+            <h3>Typhoon Tracks Across the Philippines</h3>
+            <p>957 tropical cyclones since 1980: where they cross the country, and how often and how strongly they reach Marinduque.</p>
+            <ul class="tags"><li>Vector analysis</li><li>Climate data</li><li>Cartography</li><li>PyQGIS</li></ul>
+            <span class="more">Read case study →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>What I work with</h2>
+      <div class="skills">
+        <div><h3>Spatial analysis</h3><p>Expression filtering on large datasets, spatial selection, aggregate expressions, buffers, dissolve, clipping, reprojection.</p></div>
+        <div><h3>Raster &amp; terrain</h3><p>DEM processing, NoData handling, hillshading, custom colour ramps, contours, elevation profiles.</p></div>
+        <div><h3>Hydrology</h3><p>Flow accumulation, stream extraction and watershed delineation with GRASS GIS (r.watershed, r.stream.extract).</p></div>
+        <div><h3>Cartography</h3><p>Print layouts with insets, locator maps, graticules, rule-based and categorised symbology, map themes.</p></div>
+        <div><h3>Automation</h3><p>PyQGIS scripts that compute statistics, draw charts and build and export complete A3 layouts.</p></div>
+        <div><h3>Quality checks</h3><p>Verifying each processing step with summary expressions and check maps before anything reaches the layout.</p></div>
+      </div>
+      <p class="narrow" style="color:var(--muted);font-size:15px;margin-top:20px">Tools: QGIS 3, GRASS GIS 8, Python / PyQGIS. Data I've used: Copernicus GLO-30 DEM, NOAA IBTrACS, PSA administrative boundaries, PAGASA classifications.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap"><div class="narrow">
+      <h2>Contact</h2>
+      <p>I'm open to GIS, mapping and spatial analysis roles. The quickest way to reach me is by email.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:axellexious@gmail.com">axellexious@gmail.com</a>
+        <a class="btn alt" href="https://www.linkedin.com/in/jamesallenjosue/">LinkedIn</a>
+      </div>
+    </div></div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 James Allen M. Josue · Maps made with QGIS</div></footer>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the Water Goes: Terrain, rivers and watersheds of Marinduque — James Allen M. Josue</title>
+<meta name="description" content="QGIS and GRASS GIS project: rivers and watersheds of Marinduque derived from the Copernicus GLO-30 elevation model, with an automated PyQGIS A3 layout.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%232f6fb5' stroke-width='3'/><circle cx='16' cy='16' r='7' fill='none' stroke='%238c6239' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../">James Allen M. Josue</a>
+    <nav><a href="../../#projects">← All projects</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" style="padding-top:48px">
+    <p class="kicker">Terrain · Hydrology · December 2026</p>
+    <h1>Where the Water Goes</h1>
+    <p class="question">How does rain drain off Marinduque, and which rivers carry it to the sea?</p>
+    <ul class="meta">
+      <li><b>Tools</b> QGIS 3, GRASS GIS 8.4, PyQGIS</li>
+      <li><b>Data</b> Copernicus GLO-30 DEM, PSA boundaries</li>
+      <li><b>Output</b> A3 map, PNG (300 dpi) and PDF</li>
+    </ul>
+  </div>
+
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <figure>
+        <a href="map.jpg"><img src="map.jpg" srcset="thumb.jpg 992w, map.jpg 2480w" sizes="(min-width: 1170px) 1072px, 100vw" width="2480" height="1754" alt="A3 map: shaded relief of Marinduque with rivers and watershed boundaries on the left; key numbers, cross-section from Boac to Mt. Malindig, watershed sizes, map key and locator on the right"></a>
+        <figcaption>Final A3 layout. Click the map to open it at full size.</figcaption>
+      </figure>
+      <div class="actions">
+        <a class="btn" href="marinduque-terrain-A3.pdf">Download PDF (A3, 4.5 MB)</a>
+        <a class="btn alt" href="build_terrain_layout.py">PyQGIS layout script</a>
+      </div>
+      <div class="stats">
+        <div class="stat earth"><b>1,176 m</b><span>highest point, Mt. Malindig</span></div>
+        <div class="stat"><b>10</b><span>river watersheds reach the sea</span></div>
+        <div class="stat"><b>23%</b><span>of the island drains to the Boac River</span></div>
+        <div class="stat"><b>41%</b><span>drains through short coastal streams</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap narrow">
+    <section>
+      <h2>Summary</h2>
+      <p>This project maps how rain drains off Marinduque. From a free 30 m elevation model it derives the island's river network, groups the land into river watersheds, and shows the terrain in a cross-section from Boac to Mt. Malindig.</p>
+      <p><strong>Key result:</strong> almost a quarter of the island (215 km², 23%) drains into one river, the Boac River, which reaches the sea at the provincial capital. Nine smaller rivers share another 332 km², and the remaining 375 km² (41%) drains to the sea through short coastal streams.</p>
+    </section>
+
+    <section>
+      <h2>Data</h2>
+      <p>All inputs are public.</p>
+      <div class="scroll"><table>
+        <tr><th>Dataset</th><th>Source</th><th>Used for</th></tr>
+        <tr><td>Elevation model</td><td>Copernicus GLO-30 DEM (30 m), downloaded through the OpenTopography plugin</td><td>Relief, contours, flow, streams, watersheds, profile</td></tr>
+        <tr><td>Province outline</td><td>Marinduque polygon from the Philippine boundary layers (PSA)</td><td>Clipping the elevation model to the island</td></tr>
+        <tr><td>Philippine boundaries</td><td>Regional boundary layer (PSA)</td><td>Locator map</td></tr>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>Method</h2>
+      <h3>1. Elevation base</h3>
+      <ul>
+        <li>Downloaded Copernicus GLO-30 for the Marinduque extent with the OpenTopography plugin.</li>
+        <li>Reprojected it to WGS 84 / UTM zone 51N (EPSG:32651) with bilinear resampling and 30 m cells.</li>
+        <li>Clipped it to the island with NoData = −9999, so the sea is not treated as flat land at 0 m.</li>
+        <li>Styled it with a custom green–yellow–brown elevation ramp (stops at 0, 100, 300, 600 and 900 m and the summit), a 315°/45° hillshade in Multiply blending, and 100 m contours with labelled 500 m index lines.</li>
+      </ul>
+      <h3>2. Rivers</h3>
+      <ul>
+        <li>Ran GRASS <code>r.watershed</code> (single flow direction D8, minimum basin size 20,000 cells ≈ 18 km²) to get flow accumulation and sub-basins.</li>
+        <li>Ran GRASS <code>r.stream.extract</code> three times as a batch, with thresholds of 500, 3,000 and 20,000 cells (≈ 0.45, 2.7 and 18 km² of upstream land), giving small streams, tributaries and main rivers drawn at three widths.</li>
+      </ul>
+      <h3>3. Watersheds</h3>
+      <figure class="side-fig">
+        <img src="basins-check.jpg" width="990" height="990" alt="Check map: ten coloured river watersheds numbered at their river mouths, with dotted coastal slopes around them" loading="lazy">
+        <figcaption>Check map: the 10 river watersheds after grouping, numbered at their mouths. Dotted areas are coastal slopes.</figcaption>
+      </figure>
+      <ul>
+        <li><code>r.watershed</code> returns one sub-basin per river segment (16 in total), not one per river.</li>
+        <li>Grouped them by outlet: for each sub-basin, found the cell with the highest flow accumulation, then the neighbouring cell its water flows into. Following those links to the coast assigns every sub-basin to the river mouth it drains to.</li>
+        <li>Result: 10 river watersheds (the Boac River combines 5 sub-basins, the river near Santa Cruz east combines 3) plus a coastal-slopes zone of land with no stream large enough to form a basin.</li>
+        <li>Named the Boac and Mogpog Rivers from where their mouths reach the coast; the other eight carry working names based on the nearest town.</li>
+      </ul>
+      <h3>4. Cross-section and layout</h3>
+      <ul>
+        <li>Drew a 36 km profile line from the Boac River mouth through the highest cell of the elevation model (Mt. Malindig) to the south-east coast.</li>
+        <li>Plotted it with QGIS's Elevation Profile tool, filled below the line.</li>
+        <li>Built the A3 layout and exported PNG and PDF with a PyQGIS script (<a href="build_terrain_layout.py">build_terrain_layout.py</a>) that also computes the key numbers, draws the watershed bar chart and creates the map themes.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Findings</h2>
+      <div class="scroll"><table>
+        <tr><th class="n">#</th><th>River</th><th class="n">Area (km²)</th><th class="n">Share of island</th></tr>
+        <tr class="top"><td class="n">1</td><td>Boac River</td><td class="n">215</td><td class="n">23%</td></tr>
+        <tr><td class="n">2</td><td>River near Santa Cruz (east)</td><td class="n">94</td><td class="n">10%</td></tr>
+        <tr><td class="n">3</td><td>Mogpog River</td><td class="n">53.4</td><td class="n">6%</td></tr>
+        <tr><td class="n">4</td><td>River near Torrijos (south)</td><td class="n">36.1</td><td class="n">4%</td></tr>
+        <tr><td class="n">5</td><td>River near Gasan (north)</td><td class="n">33.6</td><td class="n">4%</td></tr>
+        <tr><td class="n">6</td><td>River near Santa Cruz (north)</td><td class="n">31.6</td><td class="n">3%</td></tr>
+        <tr><td class="n">7</td><td>River near Buenavista (east)</td><td class="n">22.3</td><td class="n">2%</td></tr>
+        <tr><td class="n">8</td><td>River near Buenavista (west)</td><td class="n">22.3</td><td class="n">2%</td></tr>
+        <tr><td class="n">9</td><td>River between Gasan and Buenavista</td><td class="n">20.6</td><td class="n">2%</td></tr>
+        <tr><td class="n">10</td><td>River near Torrijos (north)</td><td class="n">18.4</td><td class="n">2%</td></tr>
+        <tr><td class="n">–</td><td>Coastal slopes (no single river)</td><td class="n">374.7</td><td class="n">41%</td></tr>
+      </table></div>
+      <ul>
+        <li><strong>A lopsided island.</strong> The profile climbs gently for about 32 km from Boac through rolling interior hills of 300–700 m, then rises to 1,176 m at Mt. Malindig and drops to the sea in only about 4 km.</li>
+        <li><strong>One dominant river.</strong> The Boac River collects water from the rugged centre of the island; its watershed is more than twice the size of the next largest.</li>
+        <li><strong>Many short coastal streams.</strong> Around the coast and on the slopes of Mt. Malindig, water reaches the sea through streams too small to form a river basin at the 18 km² threshold.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Limitations</h2>
+      <ul>
+        <li><strong>Surface model, not bare earth.</strong> GLO-30 includes trees and buildings, so heights can be slightly high. The model's summit (1,176 m) is above the commonly cited elevation of Mt. Malindig (about 1,157 m).</li>
+        <li><strong>Thresholds shape the result.</strong> The number of rivers and the size of the coastal zone depend on the 18 km² basin threshold; a smaller threshold gives more, smaller watersheds.</li>
+        <li><strong>D8 flow.</strong> Each cell sends all its water to one neighbour, which simplifies flow on flat ground and in braided channels.</li>
+        <li><strong>Names.</strong> Eight of the ten rivers carry working names and should be checked against local names.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills demonstrated</h2>
+      <ul>
+        <li><strong>Raster processing:</strong> reprojection, clipping with NoData, hillshading, custom colour ramps, contours.</li>
+        <li><strong>Hydrology in GRASS GIS:</strong> flow accumulation, stream extraction at several thresholds, watershed delineation.</li>
+        <li><strong>Spatial reasoning:</strong> grouping sub-basins into river watersheds by tracing each outlet downstream.</li>
+        <li><strong>Cartography:</strong> elevation profile, rule-based styling, index contours, locator map, data-driven layout.</li>
+        <li><strong>Automation:</strong> a PyQGIS script that builds and exports the full A3 layout.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <ul>
+        <li>Copernicus GLO-30 Digital Elevation Model, European Space Agency / Copernicus Programme, accessed through OpenTopography.</li>
+        <li>GRASS GIS 8.4 (<code>r.watershed</code>, <code>r.stream.extract</code>) and QGIS 3.</li>
+        <li>Philippine administrative boundaries: Philippine Statistics Authority (PSA).</li>
+      </ul>
+      <p><a href="../../#projects">← Back to all projects</a></p>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">© 2026 James Allen M. Josue · Maps made with QGIS</div></footer>
+
+</body>
+</html>
