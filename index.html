@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>James Allen M. Josue — GIS &amp; Cartography Portfolio</title>
-<meta name="description" content="QGIS mapping projects by James Allen M. Josue: terrain and watershed analysis, typhoon track mapping, PyQGIS layout automation.">
+<meta name="description" content="GIS portfolio of James Allen M. Josue, Information Systems Analyst at the Philippine Statistics Authority: survey mapping, QGIS projects, terrain and watershed analysis, typhoon track mapping and PyQGIS automation.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="James Allen M. Josue — GIS &amp; Cartography Portfolio">
-<meta property="og:description" content="Maps that answer one clear question, built from open data with QGIS, GRASS GIS and PyQGIS.">
+<meta property="og:description" content="GIS work for national surveys at the Philippine Statistics Authority, and maps built from open data with QGIS, GRASS GIS and PyQGIS.">
 <meta property="og:url" content="https://jamesallenjosue-gis.netlify.app/">
 <meta property="og:image" content="https://jamesallenjosue-gis.netlify.app/projects/terrain-watersheds/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,24 +21,30 @@
 <header class="site">
   <div class="wrap">
     <a class="brand" href="./">James Allen M. Josue</a>
-    <nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
 <main>
   <div class="wrap hero">
-    <p class="kicker">GIS &amp; Cartography Portfolio</p>
+    <p class="kicker">GIS &amp; Cartography Portfolio · Marinduque, Philippines</p>
     <h1>Maps that answer one clear question.</h1>
-    <p class="lead narrow">I turn open data (elevation models, storm tracks, administrative boundaries) into print-ready maps with QGIS, GRASS GIS and PyQGIS. Each project below starts with a question, documents the method step by step, and states its limitations.</p>
+    <p class="lead narrow">I'm an Information Systems Analyst at the Philippine Statistics Authority, where I prepare and validate geospatial data for national surveys and the 2027 Community-Based Monitoring System (CBMS). In my own projects I build maps from open data with QGIS, GRASS GIS and PyQGIS. Each one starts with a question, documents the method step by step, and states its limitations.</p>
     <div class="actions">
       <a class="btn" href="#projects">View projects</a>
       <a class="btn alt" href="#contact">Get in touch</a>
+    </div>
+    <div class="stats" style="margin-top:36px">
+      <div class="stat"><b>300+</b><span>QGIS/QField project files prepared for national surveys</span></div>
+      <div class="stat earth"><b>640+</b><span>map boundary issues corrected for the 2027 CBMS</span></div>
+      <div class="stat"><b>1,000+</b><span>beneficiary records validated against CBMS data</span></div>
     </div>
   </div>
 
   <section id="projects">
     <div class="wrap">
       <h2>Projects</h2>
+      <p class="narrow" style="color:var(--muted);margin-top:-8px">Personal projects, built only from public data. No CBMS or other restricted PSA data is used.</p>
       <div class="grid">
         <!-- To add a project: copy one <a class="card"> block and point it at the new folder. Newest first. -->
         <a class="card" href="projects/terrain-watersheds/">
@@ -63,18 +69,58 @@
     </div>
   </section>
 
+  <section id="experience">
+    <div class="wrap"><div class="narrow">
+      <h2>Experience</h2>
+      <div class="job">
+        <div class="job-head"><h3>Information Systems Analyst</h3><span>Mar 2026 – Present</span></div>
+        <p class="org">Philippine Statistics Authority, PSO Marinduque</p>
+        <ul>
+          <li>Prepared 300+ QGIS/QField project files for national surveys (LFS, SOF, GATS, HSDV), the ULAF census, and Project 1MAP field validation.</li>
+          <li>Corrected 640+ map boundary issues, delineated enumeration areas, and presented maps to LGUs for the 2027 CBMS.</li>
+          <li>Automated field map preparation with QGIS Processing and Python scripts, and consolidated region-wide CBMS tables with VBA.</li>
+          <li>Validated 1,000+ DSWD beneficiary records against CBMS data, and trained new mapping personnel and survey staff.</li>
+          <li>Built in-house systems: a cloud IT inventory app (React, Supabase, Google OAuth) and offline tools for ID cards, payroll slips, certificates and supply ledgers.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head"><h3>Planning Assistant I, promoted to Information Officer I</h3><span>Jul 2025 – Feb 2026</span></div>
+        <p class="org">Department of Information and Communications Technology (DICT)</p>
+        <ul>
+          <li>Provincial Focal Person for the Cybersecurity and Philippine National Public Key Infrastructure (PNPKI) programs.</li>
+          <li>Coordinated provincial ICT initiatives and prepared reports and data analytics for project evaluation.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head"><h3>University Lecturer</h3><span>Jul 2024 – Jun 2025</span></div>
+        <p class="org">Marinduque State University</p>
+        <ul>
+          <li>Taught PHP, HTML/CSS, JavaScript and Git; designed course materials and mentored students on web projects.</li>
+          <li>Helped develop and maintain the university's microsites.</li>
+        </ul>
+      </div>
+      <h3>Education</h3>
+      <p>BS Information Technology, Software Development · Marinduque State College, 2018–2023</p>
+      <h3>Certifications &amp; training</h3>
+      <ul>
+        <li>DataCamp Data Scientist Associate, Data Engineer Associate and Data Analyst Associate (2026)</li>
+        <li>Principles of GIS (PSA) · Project 1MAP UB-EADM Task Force · Data Privacy Act and Cybersecurity &amp; Data Privacy Controls (PSA)</li>
+      </ul>
+    </div></div>
+  </section>
+
   <section id="skills">
     <div class="wrap">
       <h2>What I work with</h2>
       <div class="skills">
+        <div><h3>Field &amp; survey GIS</h3><p>QGIS/QField project files, GeoPackage, MBTiles, enumeration area delineation, boundary validation.</p></div>
         <div><h3>Spatial analysis</h3><p>Expression filtering on large datasets, spatial selection, aggregate expressions, buffers, dissolve, clipping, reprojection.</p></div>
-        <div><h3>Raster &amp; terrain</h3><p>DEM processing, NoData handling, hillshading, custom colour ramps, contours, elevation profiles.</p></div>
-        <div><h3>Hydrology</h3><p>Flow accumulation, stream extraction and watershed delineation with GRASS GIS (r.watershed, r.stream.extract).</p></div>
+        <div><h3>Terrain &amp; hydrology</h3><p>DEM processing, hillshading, contours, elevation profiles; flow accumulation, stream extraction and watersheds in GRASS GIS.</p></div>
         <div><h3>Cartography</h3><p>Print layouts with insets, locator maps, graticules, rule-based and categorised symbology, map themes.</p></div>
-        <div><h3>Automation</h3><p>PyQGIS scripts that compute statistics, draw charts and build and export complete A3 layouts.</p></div>
-        <div><h3>Quality checks</h3><p>Verifying each processing step with summary expressions and check maps before anything reaches the layout.</p></div>
+        <div><h3>Automation</h3><p>PyQGIS and QGIS Processing scripts for map production; Python (Pandas) and VBA for consolidating tables.</p></div>
+        <div><h3>Data &amp; validation</h3><p>SQL, MySQL, R, Excel (Power Query, PivotTables); validating records and checking every processing step.</p></div>
       </div>
-      <p class="narrow" style="color:var(--muted);font-size:15px;margin-top:20px">Tools: QGIS 3, GRASS GIS 8, Python / PyQGIS. Data I've used: Copernicus GLO-30 DEM, NOAA IBTrACS, PSA administrative boundaries, PAGASA classifications.</p>
+      <p class="narrow" style="color:var(--muted);font-size:15px;margin-top:20px">I also build web apps and in-house tools with JavaScript, React, Tailwind CSS, PHP, Node.js and Supabase, using Git/GitHub and Netlify.</p>
     </div>
   </section>
 
@@ -85,6 +131,7 @@
       <div class="actions">
         <a class="btn" href="mailto:axellexious@gmail.com">axellexious@gmail.com</a>
         <a class="btn alt" href="https://www.linkedin.com/in/jamesallenjosue/">LinkedIn</a>
+        <a class="btn alt" href="https://github.com/JosueJamesAllen">GitHub</a>
       </div>
     </div></div>
   </section>
