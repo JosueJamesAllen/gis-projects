@@ -2,6 +2,14 @@
 
 Plain HTML/CSS, no build step. On Netlify: build command empty, publish directory = repo root.
 
+## CV
+
+`cv.pdf` is printed from `cv.html`. It is public, so keep phone numbers and references out. After editing `cv.html`, regenerate it (one A4 page):
+
+```
+msedge --headless=new --no-pdf-header-footer --print-to-pdf=cv.pdf cv.html
+```
+
 ## Add a project
 
 1. Copy `projects/typhoon-tracks/` to `projects/<new-name>/` and delete the old map, PDF and script from the copy.
