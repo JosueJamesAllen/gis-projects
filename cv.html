@@ -7,12 +7,13 @@
 <meta name="robots" content="noindex">
 <!-- Source for James-Allen-Josue-CV.pdf. After editing, regenerate the PDF (see README). Keep phone numbers and references out: this is public. -->
 <style>
-  @page { size: A4; margin: 12mm 14mm; }
-  body { font: 10.2pt/1.32 "Times New Roman", Times, serif; color: #111; max-width: 180mm; margin: 0 auto; }
+  @page { size: A4; margin: 12mm; }
+  body { font: 10pt/1.3 "Times New Roman", Times, serif; color: #111; margin: 0 auto; }
+  @media screen { body { max-width: 186mm; padding: 12mm 0; } }
   h1 { font-size: 24pt; text-align: center; margin: 0; letter-spacing: .02em; }
   .contact { text-align: center; font-size: 9.6pt; margin: 3px 0 12px; }
   .contact a { color: inherit; text-decoration: none; }
-  h2 { font-size: 10.6pt; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1.2px solid #222; padding-bottom: 2px; margin: 14px 0 7px; }
+  h2 { font-size: 10.6pt; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1.2px solid #222; padding-bottom: 2px; margin: 12px 0 6px; }
   p { margin: 0; }
   .row { display: flex; justify-content: space-between; gap: 12px; }
   .row b + span { font-weight: 700; white-space: nowrap; }
@@ -21,6 +22,8 @@
   li { margin: 0 0 1px; }
   .edu { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; }
   .skills p { margin-bottom: 2px; }
+  .note { font-size: 9pt; font-weight: 400; text-transform: none; letter-spacing: 0; }
+  .projects a { color: inherit; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -55,6 +58,14 @@
     <li>Taught PHP, HTML/CSS, JavaScript and Git; designed course materials and mentored students on web projects.</li>
     <li>Helped develop and maintain the university's microsites as part of its web development team.</li>
     <li>Served as Consolidation and Canvassing System (CCS) Technician for COMELEC and Miru during elections, ensuring accurate data transmission.</li>
+  </ul>
+
+  <h2>GIS projects <span class="note">(personal, public data only; case studies at jamesallenjosue-gis.netlify.app)</span></h2>
+  <ul class="projects">
+    <li><a href="https://jamesallenjosue-gis.netlify.app/projects/olympus-mons/"><b>The Volcano the Size of the Philippines</b></a>: Olympus Mons vs. the Philippines at true size, via equal-area projections</li>
+    <li><a href="https://jamesallenjosue-gis.netlify.app/projects/ring-of-fire/"><b>The Ring of Fire in Motion</b></a>: 92,258 M5+ earthquakes since 1970 animated with the QGIS Temporal Controller</li>
+    <li><a href="https://jamesallenjosue-gis.netlify.app/projects/terrain-watersheds/"><b>Where the Water Goes</b></a>: Marinduque's rivers and watersheds from a 30 m DEM with GRASS GIS; A3 layout in PyQGIS</li>
+    <li><a href="https://jamesallenjosue-gis.netlify.app/projects/typhoon-tracks/"><b>Typhoon Tracks Across the Philippines</b></a>: 957 cyclones since 1980 (NOAA IBTrACS) classified by PAGASA category</li>
   </ul>
 
   <h2>Education</h2>
