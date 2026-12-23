@@ -223,7 +223,7 @@
 
 <script>
 // Hero carousel: scroll-snap does the sliding and swiping; this adds dots, arrows and autoplay.
-// Autoplay pauses on hover, stops for good once the visitor uses the carousel, and is off for reduced motion.
+// Autoplay pauses on hover, waits after a touch or swipe, stops once an arrow or dot is clicked, and is off for reduced motion.
 const box = document.querySelector('.hero-map'), track = box.querySelector('.slides');
 const dots = [...box.querySelectorAll('.dots button')], n = dots.length;
 let i = 0;
@@ -234,9 +234,10 @@ dots.forEach((d, k) => d.onclick = () => go(k));
 box.querySelector('.prev').onclick = () => go(i - 1);
 box.querySelector('.next').onclick = () => go(i + 1);
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const timer = setInterval(() => { if (!box.matches(':hover')) go(i + 1); }, 6000);
-  ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(e =>
-    box.addEventListener(e, () => clearInterval(timer), { passive: true, once: true }));
+  let touched = 0;
+  const timer = setInterval(() => { if (!box.matches(':hover') && Date.now() - touched > 5000) go(i + 1); }, 6000);
+  box.querySelector('.carousel-nav').addEventListener('click', () => clearInterval(timer));
+  track.addEventListener('pointerdown', () => touched = Date.now(), { passive: true });
 }
 </script>
 
