@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Volcano the Size of the Philippines — James Allen M. Josue</title>
+<meta name="description" content="QGIS project: Olympus Mons on Mars with the Philippines laid over it at true size, using matching equal-area projections, a NASA MOLA elevation model and a cross-section with Everest and Mayon to scale.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Volcano the Size of the Philippines">
+<meta property="og:description" content="How big is Olympus Mons, really? The Philippines drawn over Mars' tallest volcano at true size.">
+<meta property="og:url" content="https://jamesallenjosue-gis.netlify.app/projects/olympus-mons/">
+<meta property="og:image" content="https://jamesallenjosue-gis.netlify.app/projects/olympus-mons/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%232f6fb5' stroke-width='3'/><circle cx='16' cy='16' r='7' fill='none' stroke='%238c6239' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../">James Allen M. Josue</a>
+    <nav><a href="../../#projects">← All projects</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" style="padding-top:48px">
+    <p class="kicker">Raster analysis · Planetary data · December 2026</p>
+    <h1>The Volcano the Size of the Philippines</h1>
+    <p class="question">How big is Olympus Mons, the tallest volcano in the solar system, really?</p>
+    <ul class="meta">
+      <li><b>Tools</b> QGIS 3 (GDAL, PyQGIS), Python (GeoPandas, Shapely)</li>
+      <li><b>Data</b> NASA MGS MOLA DEM (USGS Astrogeology), OCHA/HDX boundaries</li>
+      <li><b>Output</b> A3 map, PNG (300 dpi) and PDF</li>
+    </ul>
+  </div>
+
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <figure>
+        <a href="map.jpg"><img src="map.jpg" srcset="thumb.jpg 992w, map.jpg 2480w" sizes="(min-width: 1170px) 1072px, 100vw" width="2480" height="1754" alt="A3 map: shaded relief of Olympus Mons on Mars with the outline of the Philippines drawn over it at true size; on the right, headline figures, an area bar chart, a cross-section with Everest and Mayon to scale, a map key and a Mars locator globe"></a>
+        <figcaption>Final A3 layout. Click the map to open it at full size.</figcaption>
+      </figure>
+      <div class="actions">
+        <a class="btn" href="olympus-mons-A3.pdf">Download PDF (A3, 3 MB)</a>
+        <a class="btn alt" href="build_olympus_layout.py">PyQGIS layout script</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>21.2 km</b><span>summit above the Mars datum</span></div>
+        <div class="stat"><b>~300,000 km²</b><span>base area, about the Philippines' land area</span></div>
+        <div class="stat"><b>2.4×</b><span>the height of Mount Everest</span></div>
+        <div class="stat earth"><b>8 km</b><span>tall cliffs ring the base, at most</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap narrow">
+    <section>
+      <h2>Summary</h2>
+      <p>Olympus Mons, the tallest volcano in the solar system, covers about as much ground as all of the Philippines' islands put together. This A3 map answers one question: how big is Olympus Mons, really?</p>
+      <p>The map lays the Philippines over the volcano at true size, so readers can judge its scale against a country they know. A cross-section adds Mount Everest and Mayon Volcano at the same scale to show its height.</p>
+    </section>
+
+    <section>
+      <h2>Data</h2>
+      <p>All inputs are public. No CBMS or other restricted data was used.</p>
+      <div class="scroll"><table>
+        <tr><th>Data</th><th>Source</th><th>Used for</th></tr>
+        <tr><td>Mars MGS MOLA DEM, 463 m</td><td>NASA Mars Global Surveyor laser altimeter, via USGS Astrogeology</td><td>Elevation, hillshade, contours, cross-section, locator globe</td></tr>
+        <tr><td>Philippines national boundary (admin level 0)</td><td>OCHA/HDX Common Operational Dataset (PSA)</td><td>The true-size outline</td></tr>
+        <tr><td>Area, width and cliff height</td><td>Wikipedia: Olympus Mons</td><td>The ~300,000 km², ~600 km and 8 km figures</td></tr>
+        <tr><td>Everest and Mayon heights</td><td>Published summit elevations</td><td>Earth peaks in the cross-section</td></tr>
+      </table></div>
+      <p>The DEM is a single global GeoTIFF of about 2 GB. Its heights are in metres above the Mars datum (the areoid), and longitudes run from −180° to 180°, so Olympus Mons sits near −133.8°.</p>
+    </section>
+
+    <section>
+      <h2>Method</h2>
+      <p>The workflow ran in QGIS 3 with GDAL tools, plus two small Python steps.</p>
+      <ol>
+        <li><strong>Clip.</strong> Clip Raster by Extent cut a box of about 2,100 × 2,000 km (152°W–116°W, 2°N–36°N) from the global DEM. The box is larger than the volcano so the Philippines outline fits.</li>
+        <li><strong>Reproject to equal-area.</strong> A custom CRS, Lambert azimuthal equal-area on a Mars sphere centred on the summit, keeps every area honest: <code>+proj=laea +lat_0=18.65 +lon_0=-133.8 +R=3396190 +units=m +no_defs</code>. Warp used bilinear resampling, 463 m pixels and NoData −32768 for the empty corners.</li>
+        <li><strong>Colour and shade.</strong> A five-stop rust-to-cream ramp runs from −4,500 m to 21,200 m. A multidirectional hillshade (Z factor 3, azimuth 315°, altitude 40°) sits on top in Multiply blending at about 75% opacity.</li>
+        <li><strong>Contours.</strong> GDAL Contour at a 2,000 m interval, drawn as faint cream lines.</li>
+        <li><strong>Move the Philippines to Mars.</strong> The boundary was projected to an Earth equal-area CRS centred at 12°N 122°E, simplified to 500 m, and islets under 1 km² were dropped. The Mars CRS was then assigned to it, not reprojected. Both projections measure true metres from their centre, so the outline lands on the summit at true size. QGIS cannot transform between Earth and Mars directly, which is why this trick is needed.</li>
+        <li><strong>Check the trick.</strong> The outline measures 294,922 km², against 295,286 km² before simplifying (99.9% kept).</li>
+        <li><strong>Cross-section.</strong> A 918 km west–east line through the calderas was sampled every ~1.5 km from the DEM. Everest and Mayon were drawn beside it on the same scale.</li>
+        <li><strong>Layout.</strong> A PyQGIS script (<a href="build_olympus_layout.py">build_olympus_layout.py</a>) builds the A3 page and exports PNG and PDF at 300 dpi. A Mars locator globe is made once from the global DEM in an orthographic projection centred on the volcano.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Design choices</h2>
+      <ul>
+        <li><strong>Area, not width.</strong> The Philippines stretches about 1,800 km north to south, three times the volcano's width, so it looks much bigger. The headline and an equal-area bar chart both stress that the two cover the same ground, about 300,000 km².</li>
+        <li><strong>Mars colours.</strong> A rust-to-cream ramp reads as Mars at a glance. Dark rust fills the map background so the curved edges of the equal-area DEM blend in.</li>
+        <li><strong>Gentle shading, exaggerated.</strong> The volcano's slopes are only a few degrees, so the hillshade uses a Z factor of 3. This changes the shading only, never the measurements.</li>
+        <li><strong>Honest cross-section.</strong> Heights are stretched about 10× so the shape shows, and the caption says so. Everest and Mayon share that stretch, so the comparison stays fair.</li>
+        <li><strong>A local hook.</strong> Mayon is a Philippine volcano readers know, and a dot marks Marinduque, where the map was made. It lands about 150 km from the summit.</li>
+        <li><strong>Dark map key.</strong> The white outline and cream contours vanish on white paper, so the key sits on a dark panel that matches the map.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Findings</h2>
+      <div class="scroll"><table>
+        <tr><th>Measure</th><th>Value</th><th>Where it comes from</th></tr>
+        <tr><td>Summit above Mars datum</td><td class="n">21.2 km</td><td>Highest DEM cell (21,232 m)</td></tr>
+        <tr><td>Height versus Everest</td><td class="n">2.4×</td><td>21.2 km ÷ 8.85 km</td></tr>
+        <tr><td>Width of the base</td><td class="n">~600 km</td><td>Published estimate</td></tr>
+        <tr><td>Base to base on the profile line</td><td class="n">~550 km</td><td>Measured between the cliff feet</td></tr>
+        <tr><td>Area of the volcano</td><td class="n">~300,000 km²</td><td>Published estimate</td></tr>
+        <tr><td>Land area of the Philippines outline</td><td class="n">294,922 km²</td><td>Measured on the map</td></tr>
+        <tr><td>Basal cliffs</td><td class="n">up to 8 km</td><td>Published estimate</td></tr>
+        <tr><td>Highest point on the profile line</td><td class="n">20.1 km</td><td>Sampled from the DEM</td></tr>
+      </table></div>
+      <p>The cross-section shows the whole story in one line. It climbs from plains at about −2 km, steps up a western cliff to about 7.5 km, rises gently to 20.1 km, dips into the calderas at about 18 km, and drops down an eastern cliff to plains at about 1 km.</p>
+    </section>
+
+    <section>
+      <h2>Limitations</h2>
+      <ul>
+        <li><strong>Height depends on the reference.</strong> The 21.2 km is measured from the Mars datum. Measured from the lowest plains to the northwest, the rise is closer to 26 km, so published heights vary.</li>
+        <li><strong>Where the volcano ends is a judgment call.</strong> The cliff ring, lava aprons and aureole blur its edge, which is why the area and width are rounded estimates.</li>
+        <li><strong>Earth and Mars peaks use different zero lines.</strong> Everest and Mayon are heights above sea level; Olympus Mons is above the Mars datum. The comparison is close, not exact.</li>
+        <li><strong>463 m pixels.</strong> Fine detail inside the calderas and on the cliffs is smoothed; the 200 m HRSC–MOLA blend would sharpen it.</li>
+        <li><strong>Simplified outline.</strong> Islets under 1 km² were dropped, removing about 0.1% of the Philippines' land area.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills demonstrated</h2>
+      <p>Built in QGIS 3 with GDAL tools and PyQGIS, plus Python (GeoPandas, Shapely) for simplifying the boundary.</p>
+      <ul>
+        <li><strong>Large raster handling:</strong> clipping a 2 GB global DEM, reprojection with Warp, hillshade and contour generation.</li>
+        <li><strong>Projections:</strong> a custom equal-area CRS on a Mars sphere, and moving an Earth outline to Mars at true size by pairing two equal-area projections and assigning, not transforming, the CRS.</li>
+        <li><strong>Quality checks:</strong> measuring the outline's area after the move and comparing it with the original (99.9% kept).</li>
+        <li><strong>Cartography:</strong> a planetary colour ramp with multiply-blended hillshade, callouts, a true-scale cross-section with Earth peaks, an equal-area bar chart and a locator globe.</li>
+        <li><strong>Automation:</strong> a PyQGIS script that computes the headline numbers, samples the profile, builds the A3 layout and exports PNG and PDF.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <ul>
+        <li>Mars MGS MOLA DEM 463 m. NASA Mars Global Surveyor MOLA team, distributed by USGS Astrogeology.</li>
+        <li>Philippines national boundary: OCHA/HDX Common Operational Dataset (PSA).</li>
+        <li>Olympus Mons, Wikipedia (area, width and cliff height).</li>
+      </ul>
+      <p><a href="../../#projects">← Back to all projects</a></p>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">© 2026 James Allen M. Josue · Maps made with QGIS</div></footer>
+
+</body>
+</html>
