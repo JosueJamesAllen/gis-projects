@@ -37,10 +37,38 @@
         <a class="btn alt" href="#contact">Get in touch</a>
       </div>
     </div>
-    <figure class="hero-map">
-      <a href="projects/terrain-watersheds/"><img src="hero.jpg" width="800" height="888" alt="Shaded relief map of Marinduque with its rivers and watershed boundaries"></a>
-      <figcaption>Marinduque's rivers and watersheds, from <a href="projects/terrain-watersheds/">Where the Water Goes</a>.</figcaption>
-    </figure>
+    <div class="hero-map" role="region" aria-roledescription="carousel" aria-label="Maps from my projects">
+      <div class="slides">
+        <figure class="slide" aria-label="1 of 4">
+          <a href="projects/terrain-watersheds/"><img src="projects/terrain-watersheds/hero.jpg" width="800" height="888" alt="Shaded relief map of Marinduque with its rivers and watershed boundaries"></a>
+          <figcaption>Marinduque's rivers and watersheds, from <a href="projects/terrain-watersheds/">Where the Water Goes</a>.</figcaption>
+        </figure>
+        <figure class="slide" aria-label="2 of 4">
+          <a href="projects/olympus-mons/"><img src="projects/olympus-mons/hero.jpg" width="800" height="888" alt="Olympus Mons on Mars with the Philippines outline drawn over it at true size"></a>
+          <figcaption>The Philippines over Olympus Mons at true size, from <a href="projects/olympus-mons/">The Volcano the Size of the Philippines</a>.</figcaption>
+        </figure>
+        <figure class="slide" aria-label="3 of 4">
+          <a href="projects/ring-of-fire/"><img src="projects/ring-of-fire/hero.jpg" width="800" height="888" alt="Earthquakes since 1970 outlining the western Pacific Ring of Fire"></a>
+          <figcaption>Earthquakes since 1970 around the Pacific, from <a href="projects/ring-of-fire/">The Ring of Fire in Motion</a>.</figcaption>
+        </figure>
+        <figure class="slide" aria-label="4 of 4">
+          <a href="projects/typhoon-tracks/"><img src="projects/typhoon-tracks/hero.jpg" width="800" height="888" alt="Tropical cyclone tracks across the Philippines, with Typhoon Yolanda highlighted"></a>
+          <figcaption>Typhoon tracks since 1980, from <a href="projects/typhoon-tracks/">Typhoon Tracks Across the Philippines</a>.</figcaption>
+        </figure>
+      </div>
+      <div class="carousel-nav">
+        <div class="dots">
+          <button type="button" aria-label="Show map 1" aria-current="true"></button>
+          <button type="button" aria-label="Show map 2"></button>
+          <button type="button" aria-label="Show map 3"></button>
+          <button type="button" aria-label="Show map 4"></button>
+        </div>
+        <div class="arrows">
+          <button type="button" class="prev" aria-label="Previous map">←</button>
+          <button type="button" class="next" aria-label="Next map">→</button>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="wrap">
     <div class="figures">
@@ -192,6 +220,25 @@
 </main>
 
 <footer><div class="wrap">© 2026 James Allen M. Josue · Maps made with QGIS</div></footer>
+
+<script>
+// Hero carousel: scroll-snap does the sliding and swiping; this adds dots, arrows and autoplay.
+// Autoplay pauses on hover, stops for good once the visitor uses the carousel, and is off for reduced motion.
+const box = document.querySelector('.hero-map'), track = box.querySelector('.slides');
+const dots = [...box.querySelectorAll('.dots button')], n = dots.length;
+let i = 0;
+const mark = () => dots.forEach((d, k) => d.setAttribute('aria-current', k === i));
+const go = k => { i = (k + n) % n; mark(); track.scrollTo({ left: i * track.clientWidth }); };
+track.addEventListener('scroll', () => { i = Math.round(track.scrollLeft / track.clientWidth); mark(); }, { passive: true });
+dots.forEach((d, k) => d.onclick = () => go(k));
+box.querySelector('.prev').onclick = () => go(i - 1);
+box.querySelector('.next').onclick = () => go(i + 1);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const timer = setInterval(() => { if (!box.matches(':hover')) go(i + 1); }, 6000);
+  ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(e =>
+    box.addEventListener(e, () => clearInterval(timer), { passive: true, once: true }));
+}
+</script>
 
 </body>
 </html>
