@@ -4,10 +4,10 @@ Plain HTML/CSS, no build step. On Netlify: build command empty, publish director
 
 ## CV
 
-`cv.pdf` is printed from `cv.html`. It is public, so keep phone numbers and references out. After editing `cv.html`, regenerate it (one A4 page):
+`James-Allen-Josue-CV.pdf` is printed from `cv.html`. It is public, so keep phone numbers and references out. After editing `cv.html`, regenerate it (one A4 page):
 
 ```
-msedge --headless=new --no-pdf-header-footer --print-to-pdf=cv.pdf cv.html
+msedge --headless=new --no-pdf-header-footer --print-to-pdf=James-Allen-Josue-CV.pdf cv.html
 ```
 
 ## Add a project
